@@ -1,0 +1,11 @@
+/* Class API templates (Marko 5) use ../../class/webmcp-tool.marko, see ../../transform.cjs. */
+import { registerWebMCPTool } from "marko-webmcp";
+import type { WebMCPToolHandle, WebMCPToolOptions } from "marko-webmcp";
+
+export interface Input<T extends object = Record<string, unknown>> extends WebMCPToolOptions<T> {}
+
+<lifecycle<{ tool?: WebMCPToolHandle<T> }>
+  onMount() { this.tool = registerWebMCPTool(input); }
+  onUpdate() { this.tool?.update(input); }
+  onDestroy() { this.tool?.unregister(); }
+/>

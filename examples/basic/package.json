@@ -1,0 +1,23 @@
+{
+  "name": "marko-webmcp-example-basic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "marko-run",
+    "build": "marko-run build",
+    "preview": "marko-run preview",
+    "typecheck": "mtc"
+  },
+  "dependencies": {
+    "@w3c/webmcp-polyfill": "^0.2.2",
+    "marko": "^6.6.0",
+    "marko-webmcp": "^0.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@marko/run": "^0.11.21",
+    "@marko/type-check": "^3.4.2",
+    "typescript": "^6.0.3",
+    "webmcp-types": "^0.2.1"
+  }
+}

@@ -1,0 +1,67 @@
+import { cartInput, findItems, items } from "../items";
+client import "@w3c/webmcp-polyfill/auto";
+
+static const searchInput = {
+  type: "object",
+  properties: { query: { type: "string", description: "Part of an item's name." } },
+  required: ["query"],
+};
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>marko-webmcp example</title>
+  </head>
+  <body>
+    <let/query="">
+    <let/cart=([] as string[])>
+    <let/ordering=true>
+    <const/visible=findItems(query)>
+
+    <h1>Camp store</h1>
+    <label>Search <input value:=query></label>
+    <ul>
+      <for|item| of=visible by="id">
+        <li>${item.name}, $${item.price}</li>
+      </for>
+    </ul>
+    <p>In the cart: <output>${cart.length}</output></p>
+    <label><input type="checkbox" checked:=ordering> Let agents add to the cart</label>
+
+    /* Plain JSON Schema: advertised to agents, not enforced. */
+    <webmcp-tool
+      name="search_items"
+      description="Searches the store by item name and shows the matches on the page."
+      inputSchema=searchInput
+      execute(input) {
+        query = String(input.query ?? "");
+        return findItems(query);
+      }
+    />
+
+    /* Reads state that changes, but is only ever registered once. */
+    <webmcp-tool
+      name="get_cart"
+      description="Lists the ids of the items in the cart."
+      annotations={ readOnlyHint: true }
+      execute() { return cart }
+    />
+
+    /* A Zod schema is enforced too. It is passed as a function so the page can be server rendered. */
+    <webmcp-tool
+      name="add_to_cart"
+      description="Adds an item to the cart."
+      enabled=ordering
+      schema=() => cartInput
+      execute({ id, quantity }) {
+        if (!items.some((item) => item.id === id)) return { error: `There is no item "${id}".` };
+        cart = cart.concat(Array<string>(quantity).fill(id));
+        return { added: id, quantity };
+      }
+    />
+
+    <agent-console/>
+  </body>
+</html>

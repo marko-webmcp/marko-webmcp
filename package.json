@@ -1,0 +1,65 @@
+{
+  "name": "marko-webmcp",
+  "version": "0.1.0",
+  "description": "Expose WebMCP tools (document.modelContext) from Marko 5 and Marko 6 components, without stale closures, registry churn or SSR crashes.",
+  "keywords": [
+    "marko",
+    "marko-tag",
+    "webmcp",
+    "modelcontext",
+    "mcp",
+    "ai",
+    "agents",
+    "ssr"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/marko-webmcp/marko-webmcp#readme",
+  "bugs": "https://github.com/marko-webmcp/marko-webmcp/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marko-webmcp/marko-webmcp.git"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./dist/*": "./dist/*",
+    "./marko.json": "./marko.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/transform.d.cts",
+    "marko.json"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "mtc -p tsconfig.check.json && tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:consumers": "npm run build && node scripts/test-consumers.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run test:consumers"
+  },
+  "peerDependencies": {
+    "marko": "^5.44.0 || ^6.6.0"
+  },
+  "devDependencies": {
+    "@marko/compiler": "^5.46.0",
+    "@marko/testing-library": "^6.4.2",
+    "@marko/type-check": "^3.4.2",
+    "@marko/vite": "^6.2.1",
+    "@mcp-b/global": "^7.1.2",
+    "@types/node": "^22.20.8",
+    "@w3c/webmcp-polyfill": "^0.2.2",
+    "jsdom": "^29.1.1",
+    "marko": "^5.44.0",
+    "playwright": "^1.66.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "webmcp-types": "^0.2.1",
+    "zod": "^4.6.7"
+  }
+}

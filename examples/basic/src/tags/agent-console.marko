@@ -1,0 +1,28 @@
+/* Stands in for an agent: lists the page's tools and calls them through the WebMCP API. */
+static const examples: Record<string, object> = {
+  search_items: { query: "camp" },
+  get_cart: {},
+  add_to_cart: { id: "mug", quantity: 2 },
+};
+
+<let/names=([] as string[])>
+<let/log="">
+
+<script>
+  const context = document.modelContext;
+  const refresh = async () => {
+    names = (await context?.getTools() ?? []).map((tool) => tool.name).sort();
+  };
+  context?.addEventListener("toolchange", refresh, { signal: $signal });
+  refresh();
+</script>
+
+<h2>Call a tool as an agent</h2>
+<for|name| of=names by=(name) => name>
+  <button type="button" async onClick() {
+    const context = document.modelContext!;
+    const tool = (await context.getTools()).find((tool) => tool.name === name);
+    if (tool) log = `${name}: ${await context.executeTool(tool, examples[name])}`;
+  }>${name}</button>
+</for>
+<pre>${log}</pre>

@@ -1,0 +1,18 @@
+static const load = () => new Promise<string>((resolve) => setTimeout(resolve, 300, "loaded"));
+
+<!doctype html>
+<html>
+  <head><title>streaming</title></head>
+  <body>
+    <let/count=1>
+    <button#inc onClick() { count++ }>count ${count}</button>
+    <webmcp-tool name="early" description="In the first chunk." execute() { return count }/>
+    <try>
+      <await|value|=load()>
+        <p#late>${value}</p>
+        <webmcp-tool name="late" description="In a later chunk." execute() { return `${value} ${count}` }/>
+      </await>
+      <@placeholder><p>loading</p></@placeholder>
+    </try>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "consumer-marko5",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@marko/compiler": "^5.46.0",
+    "@marko/vite": "^6.2.1",
+    "marko": "5.44.0",
+    "marko-webmcp": "file:../../../.pack/marko-webmcp.tgz",
+    "vite": "^8.0.0",
+    "zod": "^4.6.7"
+  }
+}

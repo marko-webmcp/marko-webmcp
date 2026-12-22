@@ -1,0 +1,38 @@
+import { z } from "zod";
+static const inputSchema = { type: "object", properties: { factor: { type: "number" } } };
+static const zodSchema = z.object({ amount: z.number() });
+
+class {
+  onCreate() {
+    this.state = { count: 1, enabled: true, mounted: true, label: "first" };
+  }
+  increment(by) { this.state.count += by; return "ok"; }
+  toggle(key) { this.state[key] = !this.state[key]; }
+  rename() { this.state.label = "second"; }
+}
+
+<button#inc on-click("increment", 1)>count ${state.count}</button>
+<button#enable on-click("toggle", "enabled")>enable</button>
+<button#mount on-click("toggle", "mounted")>mount</button>
+<button#rename on-click("rename")>rename</button>
+
+<webmcp-tool
+  name="multiply"
+  description="Multiplies the count."
+  inputSchema=inputSchema
+  execute=(({ factor }) => state.count * factor)
+/>
+<webmcp-tool name="toggled" description="Can be disabled." enabled=state.enabled execute=(() => state.count)/>
+<webmcp-tool name=`label_${state.label}` description="Changes name." execute=(() => state.label)/>
+<webmcp-tool
+  name="add"
+  description="Adds to the count."
+  schema=zodSchema
+  execute=(({ amount }) => component.increment(amount))
+/>
+<if(state.mounted)>
+  <webmcp-tool name="swapped" description="First branch." execute=(() => "if")/>
+</if>
+<else>
+  <webmcp-tool name="swapped" description="Second branch." execute=(() => "else")/>
+</else>

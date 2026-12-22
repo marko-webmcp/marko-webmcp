@@ -1,0 +1,39 @@
+import { z } from "zod";
+static const inputSchema = { type: "object", properties: { factor: { type: "number" } } };
+static const zodSchema = z.object({ amount: z.number() });
+
+<!doctype html>
+<html>
+  <head><title>counter</title></head>
+  <body>
+    <let/count=1>
+    <let/enabled=true>
+    <let/mounted=true>
+    <let/label="first">
+    <button#inc onClick() { count++ }>count ${count}</button>
+    <button#enable onClick() { enabled = !enabled }>enable</button>
+    <button#mount onClick() { mounted = !mounted }>mount</button>
+    <button#rename onClick() { label = "second" }>rename</button>
+
+    <webmcp-tool
+      name="multiply"
+      description="Multiplies the count."
+      inputSchema=inputSchema
+      execute({ factor }) { return count * factor }
+    />
+    <webmcp-tool name="toggled" description="Can be disabled." enabled=enabled execute() { return count }/>
+    <webmcp-tool name=`label_${label}` description="Changes name." execute() { return label }/>
+    <webmcp-tool
+      name="add"
+      description="Adds to the count."
+      schema=() => zodSchema
+      execute({ amount }) { count += amount; return "ok"; }
+    />
+    <if=mounted>
+      <webmcp-tool name="swapped" description="First branch." execute() { return "if" }/>
+    </if>
+    <else>
+      <webmcp-tool name="swapped" description="Second branch." execute() { return "else" }/>
+    </else>
+  </body>
+</html>
