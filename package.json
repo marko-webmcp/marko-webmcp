@@ -1,6 +1,6 @@
 {
   "name": "marko-webmcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Expose WebMCP tools (document.modelContext) from Marko 5 and Marko 6 components, without stale closures, registry churn or SSR crashes.",
   "keywords": [
     "marko",
